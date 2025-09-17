@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>一筆書きパズル</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;700&family=Press+Start+2P&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div id="app-container">
+        <header class="app-header">
+            <h1>一筆書き</h1>
+            <p class="tagline">スタートからゴールまで、途切れない線で繋ぎ切ろう！</p>
+        </header>
+
+        <main id="game-area" class="game-panel">
+            <section class="game-header-section">
+                <h2 id="current-game-title" class="game-title">一筆書きパズル</h2>
+                <p id="game-instructions" class="game-instructions">指定されたスタートからゴールまで、全てのマスを通る一筆書きの線を引きましょう。<br>障害物は通れませんが、ゲームオーバーにはなりません。</p>
+            </section>
+
+            <div class="game-info-bar">
+                <div class="info-group">
+                    <label for="difficulty-selector" class="info-label">難易度:</label>
+                    <select id="difficulty-selector" class="game-select">
+                        <option value="easy">初級</option>
+                        <option value="normal">中級</option>
+                        <option value="hard">上級</option>
+                    </select>
+                </div>
+                <div class="info-group">
+                    <span id="stage-display" class="info-item">ステージ: 1</span>
+                </div>
+            </div>
+
+            <div class="canvas-wrapper">
+                <canvas id="game-canvas"></canvas>
+            </div>
+
+            <div class="game-controls">
+                <button id="reset-button" class="game-button primary">リセット</button>
+                <button id="continuous-mode-button" class="game-button accent">連戦モード開始</button>
+                <button id="exit-continuous-mode-button" class="game-button secondary hidden">連戦モード終了</button>
+                <!-- 次のステージボタンはオーバーレイでのみ表示 -->
+            </div>
+        </main>
+
+        <div id="game-overlay" class="game-overlay hidden">
+            <div class="overlay-content">
+                <h3 id="overlay-message" class="overlay-message"></h3>
+                <div class="overlay-buttons">
+                    <button id="overlay-restart-button" class="game-button primary">もう一度</button>
+                    <button id="overlay-next-button" class="game-button accent hidden">次のステージへ</button>
+                    <button id="overlay-exit-continuous-button" class="game-button secondary hidden">連戦モード終了</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
